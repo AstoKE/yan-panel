@@ -1,0 +1,9 @@
+bin/
+obj/
+cikti/
+.vs/
+.vscode/
+*.user
+*.log
+# Kişisel ayarlar yanlışlıkla eklenmesin
+ayarlar.json

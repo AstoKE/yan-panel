@@ -1,0 +1,7 @@
+<Project>
+  <!-- Ara derleme dosyaları proje klasörünü doldurmasın -->
+  <PropertyGroup>
+    <BaseIntermediateOutputPath>$([System.IO.Path]::GetTempPath())YanPanel-derleme\obj\</BaseIntermediateOutputPath>
+    <BaseOutputPath>$([System.IO.Path]::GetTempPath())YanPanel-derleme\bin\</BaseOutputPath>
+  </PropertyGroup>
+</Project>
