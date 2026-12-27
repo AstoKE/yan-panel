@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="tr" data-theme="koyu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yan Panel</title>
+<link rel="icon" href="/ikon.png"><link rel="apple-touch-icon" href="/ikon.png"><link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="/panel.css">
+</head>
+<body>
+<svg hidden>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 5v14M19 5.5v13L9 12z"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M18 5v14M5 5.5v13L15 12z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15L19.5 12z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5zM16 9.5l5 5M21 9.5l-5 5"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 2.8v5.4c0 4.6-3 8-7.5 9.8-4.5-1.8-7.5-5.2-7.5-9.8V5.8zM12 3v18M4.5 11.5h15"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
+  <symbol id="i-micoff" viewBox="0 0 24 24"><path d="M15 9V6a3 3 0 0 0-5.7-1.3M9 9v2a3 3 0 0 0 4.7 2.5M5.5 11a6.5 6.5 0 0 0 10.2 5.3M18.5 11a6.5 6.5 0 0 1-.6 2.7M12 17.5V21M4 4l16 16"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h7v9H4zM13.5 4H20v5h-6.5zM13.5 11.5H20V20h-6.5zM4 15.5h7V20H4z"/></symbol>
+  <symbol id="i-mini" viewBox="0 0 24 24"><path d="M3 9h18v6H3zM7 12h4"/></symbol>
+  <symbol id="i-full" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9h16"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="w-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></symbol>
+  <symbol id="w-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="w-part" viewBox="0 0 24 24"><path d="M8 3v1.6M3 8h1.6M4.5 4.5l1.1 1.1M11.5 4.5l-1.1 1.1M5.6 10.6A3.4 3.4 0 1 1 11 7"/><path d="M8.5 19.5a4 4 0 0 1 .3-8 5 5 0 0 1 9.5 1.2 3.5 3.5 0 0 1-.6 6.8z"/></symbol>
+  <symbol id="w-cloud" viewBox="0 0 24 24"><path d="M7 18.5a4.5 4.5 0 0 1 .3-9 5.6 5.6 0 0 1 10.7 1.4 3.9 3.9 0 0 1-.7 7.6z"/></symbol>
+  <symbol id="w-rain" viewBox="0 0 24 24"><path d="M7 14.5a4.2 4.2 0 0 1 .3-8.4A5.4 5.4 0 0 1 17.7 7.4a3.7 3.7 0 0 1-.6 7.1zM8.5 17.5l-1 3M12.5 17.5l-1 3M16.5 17.5l-1 3"/></symbol>
+  <symbol id="w-snow" viewBox="0 0 24 24"><path d="M7 14.5a4.2 4.2 0 0 1 .3-8.4A5.4 5.4 0 0 1 17.7 7.4a3.7 3.7 0 0 1-.6 7.1zM8 18.5h.01M12 18.5h.01M16 18.5h.01M10 21.3h.01M14 21.3h.01"/></symbol>
+  <symbol id="w-storm" viewBox="0 0 24 24"><path d="M7 14.5a4.2 4.2 0 0 1 .3-8.4A5.4 5.4 0 0 1 17.7 7.4a3.7 3.7 0 0 1-.6 7.1M12.5 11.5l-3 5h4l-2.5 5"/></symbol>
+  <symbol id="w-fog" viewBox="0 0 24 24"><path d="M7 13a4 4 0 0 1 .3-7.8A5.4 5.4 0 0 1 17.7 6.5 3.4 3.4 0 0 1 17.5 13M4 16.5h16M6.5 20h11"/></symbol>
+</svg>
+
+<header id="top">
+  <div class="when"><time id="clock">--:--</time><p id="date"></p></div>
+  <div class="sky" id="sky"></div>
+  <nav>
+    <button id="toMini" class="icon shell-only" aria-label="Mini moda geç" title="Mini moda geç"><svg><use href="#i-mini"/></svg></button>
+    <button id="editLayout" class="icon" aria-label="Kartları diz" title="Kartları diz"><svg><use href="#i-grid"/></svg></button>
+    <button id="openSettings" class="icon" aria-label="Ayarlar" title="Ayarlar"><svg><use href="#i-gear"/></svg></button>
+  </nav>
+</header>
+<p id="lost" role="status" hidden>Bağlantı koptu. Yeniden bağlanılıyor…</p>
+
+<div id="editBar" hidden><p>Kartı tutup sürükle ya da seçip ok tuşlarıyla taşı. Bu dizilim, pencerenin şu anki sütun sayısı için saklanır.</p><button id="resetLayout">Varsayılana dön</button><button id="doneLayout" class="go">Bitti</button></div>
+
+<div id="mini"><time id="mClock"></time><span id="mStats"></span><button id="mTimer" class="icon" hidden></button><button id="mMic" class="icon"></button><button id="toFull" class="icon" aria-label="Tam panele dön" title="Tam panele dön"><svg><use href="#i-full"/></svg></button></div>
+
+<main id="columns"></main>
+
+<div id="stock" hidden>
+  <section class="card cpu" data-card="cpu">
+    <h2>İşlemci <small id="cpuName"></small></h2>
+    <div class="read"><output class="big" id="cpuLoad">–</output><dl><div><dt>Hız</dt><dd id="cpuMhz">–</dd></div><div id="cpuTempRow" hidden><dt>Sıcaklık</dt><dd id="cpuTemp"></dd></div><div><dt>Açık süre</dt><dd id="uptime">–</dd></div></dl></div>
+    <div class="cores" id="cores" role="img" aria-label="Çekirdeklerin yükü"></div>
+    <canvas data-chart="cpu"></canvas>
+  </section>
+  <section class="card gpu" data-card="gpu">
+    <h2>Ekran kartı <small id="gpuName"></small></h2>
+    <div class="read"><output class="big" id="gpuLoad">–</output><dl><div><dt>Sıcaklık</dt><dd id="gpuTemp">–</dd></div><div><dt>Güç</dt><dd id="gpuWatt">–</dd></div><div><dt>Hız</dt><dd id="gpuMhz">–</dd></div><div><dt>Fan</dt><dd id="gpuFan">–</dd></div></dl></div>
+    <div class="meter"><span>Görüntü belleği</span><b id="vram">–</b><i><u id="vramBar"></u></i></div>
+    <canvas data-chart="gpu"></canvas>
+  </section>
+  <section class="card ram" data-card="ram">
+    <h2>Bellek</h2>
+    <div class="read"><output class="big" id="ramLoad">–</output><dl><div><dt>Kullanılan</dt><dd id="ramUsed">–</dd></div><div><dt>Boş</dt><dd id="ramFree">–</dd></div><div><dt>Ayrılan</dt><dd id="ramCommit">–</dd></div></dl></div>
+    <canvas data-chart="ram"></canvas>
+  </section>
+  <section class="card net" data-card="net">
+    <h2>Ağ <small id="netName"></small></h2>
+    <div class="flow"><div><span class="k down">İndirme</span><output id="down">–</output></div><div><span class="k up">Yükleme</span><output id="up">–</output></div><div><span class="k">Gecikme</span><output id="ping">–</output></div></div>
+    <canvas data-chart="net"></canvas>
+    <p class="foot" id="netTotal"></p>
+  </section>
+  <section class="card disk" data-card="disk">
+    <h2>Diskler</h2>
+    <div id="volumes"></div>
+    <div class="flow small"><div><span class="k read-k">Okuma</span><output id="diskRead">–</output></div><div><span class="k write-k">Yazma</span><output id="diskWrite">–</output></div></div>
+    <canvas data-chart="disk"></canvas>
+  </section>
+  <section class="card media" data-card="media">
+    <h2>Müzik ve ses <small id="mediaApp"></small></h2>
+    <div class="now"><img id="cover" alt="" hidden><div class="track"><strong id="title">Çalan bir şey yok</strong><span id="artist"></span>
+      <div class="keys"><button class="icon" id="prev" aria-label="Önceki"><svg><use href="#i-prev"/></svg></button><button class="icon main" id="play" aria-label="Çal veya duraklat"><svg><use href="#i-play"/></svg></button><button class="icon" id="next" aria-label="Sonraki"><svg><use href="#i-next"/></svg></button></div></div></div>
+    <div class="line" id="line" hidden><span id="pos"></span><i><u id="posBar"></u></i><span id="len"></span></div>
+    <div class="volume" id="volumeRow"><button class="icon" id="mute" aria-label="Sesi kapat veya aç"><svg><use href="#i-vol"/></svg></button><input id="volume" type="range" min="0" max="100" aria-label="Ses düzeyi"><b id="volumeText"></b></div>
+    <div class="devs" id="devs"><label for="outDev">Çıkış</label><select id="outDev"></select><label for="inDev">Giriş</label><select id="inDev"></select><button id="mic" hidden></button></div>
+  </section>
+  <section class="card mixer" data-card="mixer">
+    <h2>Uygulama sesleri</h2>
+    <ul id="mixList"></ul>
+  </section>
+  <section class="card hourly" data-card="hourly">
+    <h2>Saatlik hava <small id="hourCity"></small></h2>
+    <p id="rainText"></p>
+    <ol id="hours"></ol>
+  </section>
+  <section class="card timer" data-card="timer">
+    <h2>Sayaç <small id="timerNote"></small></h2>
+    <div class="clockrow"><output class="big" id="timerLeft">25:00</output><div class="tkeys"><button id="timerGo" class="go">Başlat</button><button id="timerReset">Sıfırla</button></div></div>
+    <i class="bar"><u id="timerBar"></u></i>
+    <form id="timerForm"><span id="presets"></span><input id="timerMin" type="number" min="1" max="1440" placeholder="dk" aria-label="Dakika"><button>Kur</button><button type="button" id="focus" title="25 dakika çalışma, 5 dakika mola">Odak 25/5</button></form>
+  </section>
+  <section class="card agenda" data-card="agenda">
+    <h2>Takvim <small id="agendaNote"></small></h2>
+    <ul id="agendaList"></ul>
+  </section>
+  <section class="card apps" data-card="apps">
+    <h2>Favori uygulamalar <button id="editApps" class="icon" aria-label="Favorileri düzenle" title="Favorileri düzenle"><svg><use href="#i-edit"/></svg></button></h2>
+    <ul id="appList"></ul>
+  </section>
+  <section class="card quota" data-card="quota">
+    <h2>Kotalar <small>kullanılan</small></h2>
+    <div id="quotas"></div>
+  </section>
+  <section class="card procs" data-card="procs">
+    <h2>İşlemler <small id="procTotal"></small><span class="tabs" role="group" aria-label="Sıralama"><button id="byCpu" aria-pressed="true">İşlemci</button><button id="byMem" aria-pressed="false">Bellek</button></span></h2>
+    <ul class="list" id="procList"></ul>
+  </section>
+  <section class="card docker" data-card="docker">
+    <h2>Docker <small id="dockerCount"></small></h2>
+    <ul class="list" id="dockerList"></ul>
+  </section>
+  <section class="card todo" data-card="todo">
+    <h2>Yapılacaklar <small id="todoCount"></small></h2>
+    <ul class="list" id="todoList"></ul>
+    <form id="todoForm"><input id="todoText" maxlength="200" placeholder="Yeni iş yaz, Enter'a bas" aria-label="Yeni iş" autocomplete="off"></form>
+  </section>
+</div>
+
+<dialog id="settings" aria-labelledby="setTitle">
+  <header><h2 id="setTitle">Ayarlar</h2><button class="icon" id="closeSettings" aria-label="Kapat"><svg><use href="#i-x"/></svg></button></header>
+  <fieldset><legend>Kartlar</legend><div id="cardSwitches" class="switches"></div></fieldset>
+  <fieldset><legend>Görünüm</legend><div class="seg" id="themes"><button data-theme-set="koyu">Koyu</button><button data-theme-set="acik">Açık</button><button data-theme-set="sistem">Sisteme uy</button></div></fieldset>
+  <fieldset><legend>Hava durumu</legend><p class="hint" id="cityNow"></p><input id="cityInput" placeholder="Şehir ara" aria-label="Şehir ara" autocomplete="off"><ul id="cityList" class="pick"></ul></fieldset>
+  <fieldset><legend>Google Takvim</legend><p class="hint" id="calNow"></p>
+    <textarea id="calUrls" rows="2" spellcheck="false" placeholder="https://calendar.google.com/calendar/ical/…/basic.ics" aria-label="Gizli iCal adresi"></textarea>
+    <div class="seg"><button id="calSave">Takvimi bağla</button><button id="calClear">Bağlantıyı kaldır</button></div><p id="calError" class="warn" hidden></p>
+    <p class="hint">Google Takvim'i bilgisayarda aç. Ayarlar'da takviminin adına tıkla, "Takvimi entegre et" bölümündeki "iCal biçimindeki gizli adres"i kopyalayıp buraya yapıştır. Bu adresi bilen herkes takvimini okuyabilir; adres yalnızca bu bilgisayarda saklanır. Birden çok takvim için her satıra bir adres yaz.</p></fieldset>
+  <fieldset class="shell-only"><legend>Pencere</legend><div id="screens" class="seg wrap"></div>
+    <label class="switch"><input type="checkbox" id="topMost"><span>Her zaman üstte</span></label>
+    <label class="switch"><input type="checkbox" id="autostart"><span>Windows ile başlat</span></label>
+    <p class="hint">Ekran seçince pencere orada büyür. X düğmesi paneli saatin yanına gizler; tam kapatmak için oradaki simgeye sağ tıkla, Çıkış'ı seç.</p></fieldset>
+  <fieldset><legend>Telefon ve diğer cihazlar</legend>
+    <label class="switch"><input type="checkbox" id="lan"><span>Ev ağındaki cihazlar paneli açabilsin</span></label>
+    <p class="hint">Yalnızca QR kodunu okutan cihazlar girebilir. Bağlantı şifreli değildir; ortak ağlarda açma.</p>
+    <div id="lanBox" hidden><img id="qr" alt="Telefonla okutulacak QR kodu" width="190" height="190"><div><p id="lanUrl" class="mono"></p><button id="newKey">Yeni kod üret</button><p class="hint">Yeni kod, daha önce bağlanan cihazların bağlantısını keser.</p></div></div>
+    <p id="lanError" class="warn" hidden></p></fieldset>
+</dialog>
+
+<dialog id="picker" aria-labelledby="pickTitle">
+  <header><h2 id="pickTitle">Favori uygulamalar</h2><button class="icon" id="closePicker" aria-label="Kapat"><svg><use href="#i-x"/></svg></button></header>
+  <p class="hint">İşaretlediklerin panelde görünür. En çok 24 uygulama seçebilirsin.</p>
+  <input id="appSearch" placeholder="Uygulama ara" aria-label="Uygulama ara" autocomplete="off">
+  <ul id="appPick"></ul>
+</dialog>
+
+<dialog id="ask" aria-labelledby="askTitle"><h2 id="askTitle"></h2><p id="askText"></p><div class="row"><button id="askNo">Vazgeç</button><button id="askYes" class="danger">Kapat</button></div></dialog>
+<p id="toast" role="status" hidden></p>
+<script src="/panel.js" type="module"></script>
+</body>
+</html>
